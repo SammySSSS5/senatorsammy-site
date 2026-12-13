@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sammy | AI, automation and marketing</title>
+<meta name="claude:search" content="A personal portfolio website for a digital nomad who builds AI automation, newsletters, community management and marketing systems for digital and local businesses. Visitors explore a live 3D scene of an AI core with orbiting agents, read his services and experience, and contact him by email, X or LinkedIn. Dark futuristic look with cyan and pink light, like a sci-fi control room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070f;--panel:#0b1020;--ink:#eef3ff;--dim:#9aa6c4;--line:#1c2440;--cy:#5ee7ff;--pk:#ff5c8a;--vi:#7c8cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(14px);background:rgba(5,7,15,.55);border-bottom:1px solid rgba(94,231,255,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 19px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff,var(--cy) 45%,transparent 70%);box-shadow:0 0 14px var(--cy)}
+nav{display:flex;gap:clamp(12px,2.5vw,28px);font-size:15px;align-items:center}
+nav a{text-decoration:none;color:var(--dim);padding:12px 0}
+nav a:hover{color:var(--ink)}
+nav .cta{color:#05070f;background:var(--cy);padding:9px 16px;border-radius:999px;font-weight:600}
+nav .cta:hover{color:#05070f;background:#fff}
+@media(max-width:620px){nav a:not(.cta){display:none}}
+
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 60% at 70% 50%,rgba(94,231,255,.10),transparent 70%),linear-gradient(90deg,rgba(5,7,15,.92) 0%,rgba(5,7,15,.55) 42%,transparent 70%)}
+@media(max-width:900px){.glow{background:linear-gradient(180deg,rgba(5,7,15,.2) 0%,rgba(5,7,15,.85) 62%)}}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:80px}
+.copy{max-width:600px}
+@media(max-width:900px){.hero{align-items:end}.copy{padding-top:38vh}}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);border:1px solid var(--line);background:rgba(11,16,32,.6);padding:7px 14px;border-radius:999px}
+.pill b{width:8px;height:8px;border-radius:50%;background:#46f0a0;box-shadow:0 0 10px #46f0a0}
+.hero h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.03em;margin-top:22px}
+.hero h1 span{background:linear-gradient(100deg,#fff 10%,var(--cy) 55%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--dim);font-size:clamp(17px,1.5vw,19px);margin-top:22px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:rgba(11,16,32,.6)}
+.btn.main{background:linear-gradient(100deg,var(--cy),var(--vi));border:0;color:#05070f;box-shadow:0 0 30px rgba(94,231,255,.35)}
+.btn:hover{border-color:var(--cy)}
+.lbl{position:absolute;z-index:1;font:600 12px Inter,sans-serif;color:var(--ink);background:rgba(11,16,32,.75);border:1px solid rgba(94,231,255,.35);padding:4px 10px;border-radius:999px;white-space:nowrap;transform:translate(-50%,-150%);pointer-events:none;transition:opacity .3s}
+.lbl::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c,#5ee7ff);margin-right:7px;box-shadow:0 0 8px var(--c,#5ee7ff)}
+@media(max-width:700px){#labels{display:none}}
+.scrollhint{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--dim)}
+
+section{padding:clamp(64px,9vw,120px) 0;position:relative}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 60px;align-items:end;margin-bottom:48px}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+.head p{color:var(--dim);max-width:34em}
+
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about .big{font:400 clamp(21px,2.3vw,28px)/1.45 Sora,sans-serif}
+.about .big b{color:var(--cy);font-weight:600}
+.about p+p{margin-top:20px;color:var(--dim)}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(94,231,255,.05)}
+.term .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center;font-size:13px;color:var(--dim)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3355}
+.term .bar i:first-child{background:var(--pk)}
+.term .bar span{margin-left:auto}
+#log{padding:18px 18px 22px;font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:288px;color:#cfd8f5}
+#log .ok{color:#46f0a0}#log .at{color:var(--cy)}#log .tm{color:#5b6890}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--cy);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.term small{display:block;padding:0 18px 16px;color:#5b6890;font-size:12px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;padding:28px;border-radius:20px;background:linear-gradient(180deg,rgba(18,25,48,.9),rgba(11,16,32,.9));border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
+.card:hover{border-color:rgba(94,231,255,.45)}
+.card::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 65%);opacity:.18;pointer-events:none}
+.card.wide{grid-column:span 2}
+@media(max-width:620px){.card.wide{grid-column:auto}}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(94,231,255,.08);border:1px solid rgba(94,231,255,.25);margin-bottom:20px}
+.ico svg{width:22px;height:22px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:22px;margin-bottom:10px}
+.card p{color:var(--dim);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:#c6d0ee;background:rgba(5,7,15,.5)}
+
+.line{position:relative;padding-left:34px}
+.line::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cy),var(--pk))}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+.job::before{content:"";position:absolute;left:-31px;top:34px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 12px var(--cy)}
+.job h3{font-size:24px}
+.job .role{color:var(--pk);font-weight:600;font-size:15px;margin-top:6px}
+.job p{color:var(--dim)}
+
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}}
+.stp{padding:28px;border-radius:20px;border:1px solid var(--line);background:rgba(11,16,32,.7)}
+.stp .when{display:inline-block;font-size:13px;font-weight:600;color:var(--cy);border:1px solid rgba(94,231,255,.3);padding:3px 10px;border-radius:999px;margin-bottom:16px}
+.stp h3{font-size:24px;margin-bottom:10px}
+.stp p{color:var(--dim)}
+.bar2{height:4px;border-radius:4px;background:var(--line);margin-top:22px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk))}
+
+.contact{text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(124,140,255,.22),rgba(255,92,138,.08) 40%,transparent 65%);pointer-events:none}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(36px,6vw,72px);max-width:13em;margin:0 auto}
+.contact p{color:var(--dim);font-size:19px;max-width:32em;margin:22px auto 0}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px;text-align:left}
+@media(max-width:760px){.links{grid-template-columns:minmax(0,1fr)}}
+.links a,.links button{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:rgba(11,16,32,.75);text-decoration:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.links a:hover,.links button:hover{border-color:var(--cy)}
+.links span{display:block;font-size:13px;color:var(--dim)}
+.links b{font-size:clamp(16px,1.6vw,19px);font-weight:600;overflow-wrap:anywhere}
+.links em{display:block;font-style:normal;font-size:12px;color:var(--cy);margin-top:6px}
+
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}.card{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Senator Sammy</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Experience</a>
+      <a class="cta" href="#contact">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="glow"></div>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="copy">
+        <span class="pill"><b></b>Digital nomad, available for remote work</span>
+        <h1>I build the <span>AI and automation</span> that runs your business online.</h1>
+        <p class="lede">Hi, I'm Sammy. I help digital and local businesses with the tech and marketing side they don't have time for: newsletters that send themselves, communities that stay active, and AI agents that handle the repetitive work.</p>
+        <div class="btns">
+          <a class="btn main" href="#contact">Work with me</a>
+          <a class="btn" href="#services">See what I build</a>
+        </div>
+      </div>
+    </div>
+    <div class="scrollhint">Scroll to explore</div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 style="margin-bottom:28px">I don't just use AI. I build with it every day.</h2>
+        <p class="big">I run my own team of <b>AI agents</b> that research leads, write drafts, check websites and report back to me. I can set up the same kind of system for your business.</p>
+        <p>Before that, I spent years building online communities and marketing from scratch, often starting with zero audience. I care about real engagement, not spam, and I report back in plain language so you always know what's happening.</p>
+      </div>
+      <div class="term" aria-label="Example of my automation log">
+        <div class="bar"><i></i><i></i><i></i><span>agents.log</span></div>
+        <div id="log"></div>
+        <small>An example of what my agents do on a normal morning.</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>What I can build for you</h2>
+        <p>Pick one, or let me take care of the whole digital side of your business.</p>
+      </div>
+      <div class="grid" id="svc"></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Where I've worked</h2>
+        <p>Remote roles building and running communities, content and marketing for growing products.</p>
+      </div>
+      <div class="line" id="jobs"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>How working with me goes</h2>
+        <p>Simple and fast. You don't need a developer or any technical knowledge.</p>
+      </div>
+      <div class="flow" id="steps"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's put your busy work on autopilot.</h2>
+      <p>Tell me about your business and what's slowing you down. I'll reply with a simple plan and what it would cost.</p>
+      <div class="links">
+        <button id="copy" type="button"><span>Email</span><b>senatorsamuel1@gmail.com</b><em id="copied">Click to copy</em></button>
+        <a href="https://x.com/senator_sammy_"><span>X</span><b>@senator_sammy_</b><em>Open profile</em></a>
+        <a href="https://linkedin.com/in/senator-sammy"><span>LinkedIn</span><b>senator-sammy</b><em>Open profile</em></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Senator Sammy</span>
+    <span>AI, automation and marketing for digital and local businesses</span>
+  </div>
+</footer>
+
+<script>
+{
+const ic={
+  ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><circle cx="12" cy="12" r="2"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+  tool:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/>'
+};
+const svc=[
+  ["ai","#5ee7ff","AI agents and automation","Custom AI agents and automated workflows that take over repetitive work: answering common questions, researching leads, sorting data and sending you reports.",["AI agents","Discord and Telegram bots","Workflow automation","Weekly reports"],1],
+  ["mail","#ff5c8a","Email newsletters","A newsletter set up from start to finish, connected to your website, written for you and sent on schedule.",["WordPress","Shopify","Welcome emails"]],
+  ["chat","#7c8cff","Social and community","Your X account, Discord or Telegram run day to day, with content that sounds like you.",["Posting","Moderation","Ambassadors"]],
+  ["target","#46f0a0","Marketing and outreach","Finding the right customers, reaching out to them and building systems that bring people back.",["Lead research","Outreach","Loyalty"]],
+  ["tool","#ffc35e","Tech help for your website","Fixing the small digital gaps that cost you customers, like missing signup forms or broken contact pages.",["Signup forms","Site checks","Fixes"]]
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<div class="card${s[5]?' wide':''}" style="--c:${s[1]}"><div class="ico"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[2]}</h3><p>${s[3]}</p><div class="tags">${s[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+
+const jobs=[
+  ["VentureVerse","Founder","Built marketing systems, Discord and Telegram communities, ambassador programs, content plans and partnerships from scratch, taking projects from zero audience to active communities."],
+  ["ChessX","Marketing and community","Grew the community around a mobile chess game, wrote posts and threads for X, shared product updates like the iOS beta and kept players engaged."],
+  ["Waldo's Legends","Community manager","Ran the community day to day, hosted game nights and kept members active and connected with the project."],
+  ["WatchIt","Digital marketing","Supported marketing and ambassador programs, explaining the platform clearly and bringing in new users."]
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div><h3>${j[0]}</h3><div class="role">${j[1]}</div></div><p>${j[2]}</p></div>`).join('');
+
+const steps=[["Day one","We talk","You tell me about your business and what's slowing you down. I point out the gaps and suggest what to fix first.",33],["Within 48 hours","I set it up","I build and connect everything, whether that's a newsletter, an AI agent or a posting plan.",66],["Every week","It runs and I report","Everything keeps running in the background, and you get a short report on what happened and what's next.",100]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="stp"><span class="when">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p><div class="bar2"><i style="width:${s[3]}%"></i></div></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* terminal log */
+const lines=[
+  ["08:00","research","Scanned 40 websites for missing signup forms"],
+  ["08:04","research","Found 12 good leads, saved to the list"],
+  ["08:10","writer","Drafted 12 personal emails"],
+  ["08:15","checker","Checked every case study link","ok"],
+  ["08:20","community","Answered 6 questions, removed 2 spam posts"],
+  ["08:30","reporter","Morning report sent to Sammy","ok"],
+  ["08:31","master","All tasks done. Waiting for next run"]
+];
+const log=document.getElementById('log');
+const row=l=>`<div><span class="tm">${l[0]}</span> <span class="at">${l[1]}</span> ${l[2]}${l[3]?' <span class="ok">done</span>':''}</div>`;
+if(reduce){log.innerHTML=lines.map(row).join('')}
+else{
+  let i=0,started=false;
+  const tick=()=>{if(i<lines.length){log.innerHTML=lines.slice(0,++i).map(row).join('')+'<span class="cursor"></span>';setTimeout(tick,900)}else{setTimeout(()=>{i=0;tick()},5000)}};
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;tick()}});
+  io.observe(log);
+}
+
+/* card tilt */
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(4px)`});
+    c.addEventListener('mouseleave',()=>{c.style.transform=''});
+  });
+}
+
+/* copy */
+const cp=document.getElementById('copy'),cd=document.getElementById('copied');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('senatorsamuel1@gmail.com');cd.textContent='Copied'}catch(e){cd.textContent='Select and copy the address above'}});
+
+window.startScene=function(){
+  if(!window.THREE)return;
+  const T=THREE,cv=document.getElementById('scene'),hero=cv.parentElement,lw=document.getElementById('labels');
+  let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new T.Scene();S.fog=new T.FogExp2(0x05070f,.035);
+  const C=new T.PerspectiveCamera(45,1,.1,200);C.position.set(0,1.2,13);
+  const G=new T.Group();S.add(G);
+
+  const core=new T.Mesh(new T.IcosahedronGeometry(1.6,1),new T.MeshBasicMaterial({color:0x5ee7ff,wireframe:true,transparent:true,opacity:.55}));
+  G.add(core);
+  const inner=new T.Mesh(new T.IcosahedronGeometry(1.05,3),new T.MeshBasicMaterial({color:0x7c8cff,transparent:true,opacity:.85}));
+  G.add(inner);
+  const halo=new T.Mesh(new T.SphereGeometry(2.4,32,32),new T.MeshBasicMaterial({color:0x5ee7ff,transparent:true,opacity:.06,side:T.BackSide}));
+  G.add(halo);
+
+  const ringMat=c=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:.25});
+  [[3.6,0x5ee7ff,.3],[4.8,0xff5c8a,-.2],[6,0x7c8cff,.5]].forEach(r=>{const m=new T.Mesh(new T.TorusGeometry(r[0],.012,8,160),ringMat(r[1]));m.rotation.x=Math.PI/2+r[2];G.add(m)});
+
+  const agents=[["Lead research",0x5ee7ff,3.6,.3],["Email writer",0xff5c8a,4.8,-.2],["Community",0x7c8cff,6,.5],["Reports",0x46f0a0,3.6,.3],["Social posts",0xffc35e,4.8,-.2],["Website checks",0x5ee7ff,6,.5]];
+  const nodes=agents.map((a,i)=>{
+    const m=new T.Mesh(new T.SphereGeometry(.2,20,20),new T.MeshBasicMaterial({color:a[1]}));
+    const g=new T.Mesh(new T.SphereGeometry(.45,20,20),new T.MeshBasicMaterial({color:a[1],transparent:true,opacity:.18}));m.add(g);
+    G.add(m);
+    const lineG=new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]);
+    const ln=new T.Line(lineG,new T.LineBasicMaterial({color:a[1],transparent:true,opacity:.28}));G.add(ln);
+    const p=new T.Mesh(new T.SphereGeometry(.07,10,10),new T.MeshBasicMaterial({color:0xffffff}));G.add(p);
+    const el=document.createElement('div');el.className='lbl';el.textContent=a[0];el.style.setProperty('--c','#'+a[1].toString(16).padStart(6,'0'));lw.appendChild(el);
+    return {m,ln,p,el,r:a[2],tilt:a[3],ph:i*Math.PI/3+(i%3)*.4,sp:.18+(i%3)*.05,t:Math.random()};
+  });
+
+  const N=1400,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const r=8+Math.random()*30,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);pos[i*3]=r*Math.sin(ph)*Math.cos(th);pos[i*3+1]=r*Math.cos(ph)*.6;pos[i*3+2]=r*Math.sin(ph)*Math.sin(th)}
+  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pos,3));
+  const stars=new T.Points(pg,new T.PointsMaterial({color:0x9fdcff,size:.06,transparent:true,opacity:.7}));S.add(stars);
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+  const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);C.aspect=w/h;
+    const wide=w>900;G.position.set(wide?3.4:0,wide?0:2.6,0);C.position.z=wide?13:16;C.updateProjectionMatrix()};
+  const ro=new ResizeObserver(size);ro.observe(hero);size();
+
+  const v=new T.Vector3();let last=performance.now(),time=0,vis=true;
+  const io2=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io2.observe(hero);
+  const frame=now=>{
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(!reduce)time+=dt;
+    core.rotation.y=time*.25;core.rotation.x=time*.12;
+    inner.scale.setScalar(1+Math.sin(time*2)*.05);
+    stars.rotation.y=time*.01;
+    G.rotation.y+=((mx*.5)-G.rotation.y)*.04;G.rotation.x+=((my*.25)-G.rotation.x)*.04;
+    nodes.forEach(n=>{
+      const a=n.ph+time*n.sp;
+      n.m.position.set(Math.cos(a)*n.r,Math.sin(a)*n.r*Math.sin(-n.tilt),Math.sin(a)*n.r*Math.cos(n.tilt));
+      const pa=n.ln.geometry.attributes.position;pa.setXYZ(1,n.m.position.x,n.m.position.y,n.m.position.z);pa.needsUpdate=true;
+      n.t=(n.t+dt*.55)%1;n.p.position.copy(n.m.position).multiplyScalar(1-n.t);
+      n.m.getWorldPosition(v);v.project(C);
+      const x=(v.x*.5+.5)*hero.clientWidth,y=(-v.y*.5+.5)*hero.clientHeight;
+      n.el.style.left=x+'px';n.el.style.top=y+'px';n.el.style.opacity=v.z<1?(n.m.position.z>-1?1:.35):0;
+    });
+    if(vis)R.render(S,C);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="startScene()"></script>
+</body>
+</html>
